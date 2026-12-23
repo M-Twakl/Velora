@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "668636146265",
+    "project_id": "iti-final-project-104e3",
+    "storage_bucket": "iti-final-project-104e3.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:668636146265:android:e0416c1b4cd4cfc9231f48",
+        "android_client_info": {
+          "package_name": "com.example.iti_final_project"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDq0om2FyjtrmkNAZWaeNEpuHI5M2N-H3w"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
