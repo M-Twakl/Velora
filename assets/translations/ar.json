@@ -1,10 +1,199 @@
 {
-
-
-
-
-
-
-
-
+  "app_name": "فيلورا",
+  "common": {
+    "retry": "إعادة المحاولة",
+    "cancel": "إلغاء",
+    "save": "حفظ",
+    "delete": "حذف",
+    "confirm": "تأكيد",
+    "ok": "حسناً",
+    "close": "إغلاق",
+    "error_generic": "حدث خطأ ما. يرجى المحاولة مرة أخرى.",
+    "network_error": "خطأ في الشبكة. يرجى التحقق من اتصالك بالإنترنت.",
+    "see_all": "عرض الكل",
+    "loading": "جاري التحميل..."
+  },
+  "validation": {
+    "email_required": "البريد الإلكتروني مطلوب",
+    "email_invalid": "يرجى إدخال بريد إلكتروني صحيح",
+    "password_required": "كلمة المرور مطلوبة",
+    "password_min_length": "يجب أن تكون كلمة المرور 8 أحرف على الأقل",
+    "confirm_password_required": "يرجى تأكيد كلمة المرور",
+    "passwords_do_not_match": "كلمات المرور غير متطابقة",
+    "field_required": "هذا الحقل مطلوب",
+    "phone_required": "رقم الهاتف مطلوب",
+    "phone_invalid": "يرجى إدخال رقم هاتف صحيح"
+  },
+  "auth": {
+    "email": "البريد الإلكتروني",
+    "email_hint": "user@gmail.com",
+    "password": "كلمة المرور",
+    "password_hint": "أدخل كلمة المرور",
+    "confirm_password": "تأكيد كلمة المرور",
+    "remember_me": "تذكرني",
+    "forgot_password": "نسيت كلمة المرور؟",
+    "sign_in": "تسجيل الدخول",
+    "sign_up": "إنشاء حساب",
+    "login": "دخول",
+    "create_account": "إنشاء حساب",
+    "dont_have_account": "ليس لديك حساب؟",
+    "already_have_account": "لديك حساب بالفعل؟",
+    "or_continue_with": "أو المتابعة باستخدام",
+    "login_success": "تم تسجيل الدخول بنجاح",
+    "account_created": "تم إنشاء الحساب بنجاح",
+    "reset_password_title": "إعادة تعيين كلمة المرور",
+    "reset_password_subtitle": "أدخل بريدك الإلكتروني لاستلام رابط إعادة تعيين كلمة المرور.",
+    "send_link": "إرسال الرابط",
+    "reset_link_sent": "تم إرسال رابط إعادة التعيين! تحقق من بريدك الإلكتروني.",
+    "change_password": "تغيير كلمة المرور",
+    "current_password": "كلمة المرور الحالية",
+    "new_password": "كلمة المرور الجديدة",
+    "confirm_new_password": "تأكيد كلمة المرور الجديدة",
+    "password_changed": "تم تحديث كلمة المرور بنجاح",
+    "reauth_required": "يرجى إعادة التحقق لتغيير كلمة المرور",
+    "social_canceled": "تم إلغاء تسجيل الدخول",
+    "logout_title": "تسجيل الخروج؟",
+    "logout_message": "هل أنت متأكد أنك تريد تسجيل الخروج؟",
+    "yes_sign_out": "نعم، تسجيل الخروج",
+    "no_cancel": "لا، إلغاء",
+    "errors": {
+      "invalid_credential": "البريد الإلكتروني أو كلمة المرور غير صحيحة",
+      "user_not_found": "لا يوجد حساب بهذا البريد الإلكتروني",
+      "wrong_password": "كلمة المرور غير صحيحة",
+      "email_already_in_use": "يوجد حساب مسجل بهذا البريد الإلكتروني بالفعل",
+      "weak_password": "كلمة المرور ضعيفة جداً",
+      "too_many_requests": "محاولات كثيرة جداً. يرجى المحاولة لاحقاً.",
+      "user_disabled": "تم تعطيل هذا الحساب"
+    }
+  },
+  "nav": {
+    "home": "الرئيسية",
+    "search": "البحث",
+    "cart": "السلة",
+    "account": "الحساب"
+  },
+  "home": {
+    "welcome": "مرحباً!",
+    "hello": "أهلاً!",
+    "add_your_name": "أضف اسمك",
+    "your_name": "اسمك",
+    "enter_your_name": "يرجى إدخال اسمك",
+    "search_here": "ابحث هنا",
+    "featured": "المميزة",
+    "most_popular": "الأكثر شهرة",
+    "products": "المنتجات",
+    "no_products": "لا توجد منتجات متاحة",
+    "notifications": "الإشعارات",
+    "no_notifications": "لا توجد إشعارات جديدة حالياً."
+  },
+  "search": {
+    "hint": "ابحث عن المنتجات...",
+    "search": "بحث",
+    "cancel": "إلغاء",
+    "prompt": "اكتب شيئاً للبحث\nأو اختر فئة.",
+    "no_results": "لم يتم العثور على نتائج",
+    "results_found": "تم العثور على {} نتيجة"
+  },
+  "details": {
+    "description": "الوصف",
+    "size": "المقاس",
+    "reviews": "التقييمات",
+    "no_reviews": "لا توجد تقييمات بعد",
+    "buy_now": "اشترِ الآن",
+    "add_to_cart": "أضف إلى السلة",
+    "added_to_cart": "تمت الإضافة إلى السلة!",
+    "in_stock": "متوفر",
+    "out_of_stock": "غير متوفر",
+    "brand": "العلامة التجارية"
+  },
+  "cart": {
+    "my_cart": "سلتي",
+    "empty_title": "سلتك فارغة",
+    "empty_subtitle": "يبدو أنك لم تضف أي شيء بعد. ابدأ الاستكشاف الآن!",
+    "continue_shopping": "مواصلة التسوق",
+    "subtotal": "المجموع الفرعي",
+    "shipping_fee": "رسوم الشحن",
+    "free": "مجاني",
+    "estimated_tax": "الضريبة المقدرة",
+    "total": "الإجمالي",
+    "proceed_to_checkout": "إتمام الشراء",
+    "item_removed": "تمت إزالة المنتج من السلة",
+    "clear_cart": "إفراغ السلة"
+  },
+  "checkout": {
+    "title": "إتمام الطلب",
+    "shipping_address": "عنوان التوصيل",
+    "full_name": "الاسم الكامل",
+    "phone": "رقم الهاتف",
+    "city": "المدينة",
+    "street_address": "اسم الشارع / العنوان بالتفصيل",
+    "notes": "ملاحظات التوصيل (اختياري)",
+    "payment_method": "طريقة الدفع",
+    "cod": "الدفع عند الاستلام",
+    "cod_subtitle": "ادفع نقداً عند استلام طلبك",
+    "order_summary": "ملخص الطلب",
+    "place_order": "تأكيد الطلب",
+    "order_confirmed_title": "تم تأكيد طلبك!",
+    "order_confirmed_subtitle": "شكراً لتسوقك مع فيلورا. سيتم توصيل طلبك رقم #{} قريباً.",
+    "back_to_home": "العودة للرئيسية",
+    "view_orders": "عرض طلباتي"
+  },
+  "wishlist": {
+    "title": "المفضلة",
+    "empty": "قائمة المفضلة فارغة",
+    "added": "تمت الإضافة إلى المفضلة",
+    "removed": "تمت الإزالة من المفضلة"
+  },
+  "orders": {
+    "title": "طلباتي",
+    "empty": "لم تقم بأي طلبات بعد",
+    "order_number": "طلب رقم #{}",
+    "status_pending": "قيد الانتظار (الدفع عند الاستلام)",
+    "items_count": "{} منتجات"
+  },
+  "profile": {
+    "profile": "الملف الشخصي",
+    "edit_profile": "تعديل الملف الشخصي",
+    "wishlist": "المفضلة",
+    "orders": "طلباتي",
+    "settings": "الإعدادات",
+    "contact": "تواصل معنا",
+    "share_app": "مشاركة التطبيق",
+    "help": "المساعدة والأسئلة الشائعة",
+    "sign_out": "تسجيل الخروج",
+    "profile_updated": "تم تحديث الملف الشخصي بنجاح",
+    "change_photo": "تغيير الصورة",
+    "share_message": "جرب تطبيق فيلورا للتسوق!"
+  },
+  "settings": {
+    "title": "الإعدادات",
+    "appearance": "المظهر",
+    "dark_mode": "الوضع الداكن",
+    "language": "اللغة",
+    "english": "English",
+    "arabic": "العربية",
+    "security": "الأمان"
+  },
+  "support": {
+    "contact_help_title": "المساعدة والتواصل",
+    "faq_title": "الأسئلة الشائعة",
+    "contact_us": "تواصل معنا",
+    "email_support": "الدعم عبر البريد الإلكتروني",
+    "email_subtitle": "ahmedalihassan1195@gmail.com",
+    "email_launch_error": "تعذر فتح تطبيق البريد الإلكتروني",
+    "chat_with_ai": "تحدث مع الدعم الذكي",
+    "faq_1_q": "كيف يعمل الدفع عند الاستلام؟",
+    "faq_1_a": "يمكنك إتمام طلبك بدون بطاقة ائتمان والدفع نقداً عند استلام الشحنة.",
+    "faq_2_q": "كم يستغرق التوصيل؟",
+    "faq_2_a": "يستغرق التوصيل القياسي من 2 إلى 5 أيام عمل حسب مدينتك.",
+    "faq_3_q": "هل يمكنني تعديل أو إلغاء طلبي؟",
+    "faq_3_a": "تواصل معنا عبر البريد الإلكتروني أو الدعم الذكي مع رقم طلبك في أقرب وقت."
+  },
+  "ai_chat": {
+    "title": "دعم العملاء الذكي",
+    "greeting": "مرحباً! كيف يمكنني مساعدتك اليوم؟",
+    "input_hint": "اكتب رسالتك...",
+    "missing_api_key": "مفتاح Gemini API غير مُعد.",
+    "system_prompt": "أنت مساعد خدمة عملاء فيلورا للتجارة الإلكترونية. كن ودوداً ومختصراً وساعد المستخدمين في المنتجات والشحن والدفع عند الاستلام واستخدام التطبيق."
+  }
 }

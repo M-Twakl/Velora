@@ -1,30 +1,54 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-
-import 'package:iti_final_project/main.dart';
+import 'package:iti_final_project/features/cart/domain/entities/cart_entity.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const MyApp());
+  group('CartEntity calculations', () {
+    test('calculates subtotal, shipping fee, tax, and total below \$200', () {
+      const cart = CartEntity(
+        items: [
+          CartItemEntity(
+            productId: 1,
+            title: 'Sneakers',
+            price: 50.0,
+            quantity: 2,
+            thumbnail: '',
+          ),
+        ],
+      );
 
-    // Verify that our counter starts at 0.
-    expect(find.text('0'), findsOneWidget);
-    expect(find.text('1'), findsNothing);
+      expect(cart.subtotal, 100.0);
+      expect(cart.shippingFee, 15.0);
+      expect(cart.estimatedTax, 5.0);
+      expect(cart.total, 120.0);
+      expect(cart.totalItemsCount, 2);
+    });
 
-    // Tap the '+' icon and trigger a frame.
-    await tester.tap(find.byIcon(Icons.add));
-    await tester.pump();
+    test('applies free shipping when subtotal is above \$200', () {
+      const cart = CartEntity(
+        items: [
+          CartItemEntity(
+            productId: 2,
+            title: 'Jacket',
+            price: 250.0,
+            quantity: 1,
+            thumbnail: '',
+          ),
+        ],
+      );
 
-    // Verify that our counter has incremented.
-    expect(find.text('0'), findsNothing);
-    expect(find.text('1'), findsOneWidget);
+      expect(cart.subtotal, 250.0);
+      expect(cart.shippingFee, 0.0);
+      expect(cart.estimatedTax, 12.5);
+      expect(cart.total, 262.5);
+    });
+
+    test('returns zeros for empty cart', () {
+      const cart = CartEntity();
+      expect(cart.isEmpty, isTrue);
+      expect(cart.subtotal, 0.0);
+      expect(cart.shippingFee, 0.0);
+      expect(cart.estimatedTax, 0.0);
+      expect(cart.total, 0.0);
+    });
   });
 }
