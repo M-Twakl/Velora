@@ -1,4 +1,4 @@
-package com.example.iti_final_project
+package com.velora.shop
 
 import io.flutter.embedding.android.FlutterActivity
 
