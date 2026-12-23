@@ -1,0 +1,186 @@
+import 'package:animated_snack_bar/animated_snack_bar.dart';
+import 'package:easy_localization/easy_localization.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import '../../../../core/theme/app_colors.dart';
+import '../../../../core/theme/app_text_styles.dart';
+import '../../../../core/utils/validators.dart';
+import '../../../../core/widgets/app_button.dart';
+import '../../../../core/widgets/app_form_field.dart';
+import '../../../../core/widgets/app_password_field.dart';
+import '../../../../core/widgets/app_toast.dart';
+import '../../../home_nav/presentation/pages/home_nav_view.dart';
+import '../cubit/auth_cubit.dart';
+import '../cubit/auth_state.dart';
+import '../widgets/auth_screen_row.dart';
+import '../widgets/auth_screen_text.dart';
+import '../widgets/social_button.dart';
+import 'login_view.dart';
+
+class RegisterScreen extends StatefulWidget {
+  const RegisterScreen({super.key});
+
+  @override
+  State<RegisterScreen> createState() => _RegisterScreenState();
+}
+
+class _RegisterScreenState extends State<RegisterScreen> {
+  final _formKey = GlobalKey<FormState>();
+  final _emailController = TextEditingController();
+  final _passwordController = TextEditingController();
+  final _confirmPasswordController = TextEditingController();
+
+  @override
+  void dispose() {
+    _emailController.dispose();
+    _passwordController.dispose();
+    _confirmPasswordController.dispose();
+    super.dispose();
+  }
+
+  void _submit() {
+    if (_formKey.currentState?.validate() ?? false) {
+      context.read<AuthCubit>().register(
+        email: _emailController.text,
+        password: _passwordController.text,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return Scaffold(
+      body: BlocConsumer<AuthCubit, AuthState>(
+        listener: (context, state) {
+          if (state is AuthError) {
+            showSnackBar(
+              msg: state.message,
+              type: AnimatedSnackBarType.error,
+              context: context,
+            );
+          } else if (state is AuthAuthenticated) {
+            showSnackBar(
+              msg: 'auth.account_created'.tr(),
+              type: AnimatedSnackBarType.success,
+              context: context,
+            );
+            Navigator.of(context).pushAndRemoveUntil(
+              MaterialPageRoute(builder: (_) => const HomeNav()),
+              (route) => false,
+            );
+          }
+        },
+        builder: (context, state) {
+          final isLoading = state is AuthLoading;
+          final cubit = context.read<AuthCubit>();
+
+          return SafeArea(
+            child: SingleChildScrollView(
+              padding: const EdgeInsets.symmetric(horizontal: 24, vertical: 32),
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    const SizedBox(height: 16),
+                    Text(
+                      'auth.create_account'.tr(),
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            fontWeight: FontWeight.bold,
+                            color: AppColors.primaryColor,
+                          ),
+                    ),
+                    const SizedBox(height: 28),
+                    AuthScreenText(text: 'auth.email'.tr()),
+                    const SizedBox(height: 8),
+                    AppFormField(
+                      hintText: 'auth.email_hint'.tr(),
+                      controller: _emailController,
+                      keyboardType: TextInputType.emailAddress,
+                      textInputAction: TextInputAction.next,
+                      validator: AppValidators.validateEmail,
+                    ),
+                    const SizedBox(height: 16),
+                    AuthScreenText(text: 'auth.password'.tr()),
+                    const SizedBox(height: 8),
+                    AppPasswordField(
+                      hintText: 'auth.password_hint'.tr(),
+                      controller: _passwordController,
+                      textInputAction: TextInputAction.next,
+                      validator: AppValidators.validatePassword,
+                    ),
+                    const SizedBox(height: 16),
+                    AuthScreenText(text: 'auth.confirm_password'.tr()),
+                    const SizedBox(height: 8),
+                    AppPasswordField(
+                      hintText: 'auth.password_hint'.tr(),
+                      controller: _confirmPasswordController,
+                      textInputAction: TextInputAction.done,
+                      validator: (v) => AppValidators.validateConfirmPassword(
+                        v,
+                        _passwordController.text,
+                      ),
+                    ),
+                    const SizedBox(height: 28),
+                    AppButton(
+                      text: 'auth.create_account'.tr(),
+                      isLoading: isLoading,
+                      onPressed: _submit,
+                    ),
+                    const SizedBox(height: 24),
+                    AuthScreenRow(
+                      text1: 'auth.already_have_account'.tr(),
+                      text2: 'auth.login'.tr(),
+                      onTap: () {
+                        Navigator.of(context).pushReplacement(
+                          MaterialPageRoute(
+                            builder: (_) => const LoginScreen(),
+                          ),
+                        );
+                      },
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      children: [
+                        const Expanded(child: Divider()),
+                        Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            'auth.or_continue_with'.tr(),
+                            style: AppTextStyles.kText14Grey,
+                          ),
+                        ),
+                        const Expanded(child: Divider()),
+                      ],
+                    ),
+                    const SizedBox(height: 20),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SocialLoginButton(
+                          iconPath: 'assets/icons/google.svg',
+                          onTap: isLoading ? () {} : cubit.signInWithGoogle,
+                        ),
+                        const SizedBox(width: 24),
+                        SocialLoginButton(
+                          iconPath: 'assets/icons/facebook.svg',
+                          onTap: isLoading ? () {} : cubit.signInWithFacebook,
+                        ),
+                        const SizedBox(width: 24),
+                        SocialLoginButton(
+                          iconPath: 'assets/icons/microsoft.svg',
+                          onTap: isLoading ? () {} : cubit.signInWithMicrosoft,
+                        ),
+                      ],
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          );
+        },
+      ),
+    );
+  }
+}

@@ -1,8 +1,199 @@
 {
-
-
-
-
-
-
+  "app_name": "Velora",
+  "common": {
+    "retry": "Retry",
+    "cancel": "Cancel",
+    "save": "Save",
+    "delete": "Delete",
+    "confirm": "Confirm",
+    "ok": "OK",
+    "close": "Close",
+    "error_generic": "Something went wrong. Please try again.",
+    "network_error": "Network error. Please check your connection.",
+    "see_all": "See All",
+    "loading": "Loading..."
+  },
+  "validation": {
+    "email_required": "Email is required",
+    "email_invalid": "Please enter a valid email address",
+    "password_required": "Password is required",
+    "password_min_length": "Password must be at least 8 characters",
+    "confirm_password_required": "Please confirm your password",
+    "passwords_do_not_match": "Passwords do not match",
+    "field_required": "This field is required",
+    "phone_required": "Phone number is required",
+    "phone_invalid": "Please enter a valid phone number"
+  },
+  "auth": {
+    "email": "Email",
+    "email_hint": "user@gmail.com",
+    "password": "Password",
+    "password_hint": "Enter your password",
+    "confirm_password": "Confirm Password",
+    "remember_me": "Remember me",
+    "forgot_password": "Forgot password?",
+    "sign_in": "Sign In",
+    "sign_up": "Sign up",
+    "login": "Login",
+    "create_account": "Create Account",
+    "dont_have_account": "Don’t have an account?",
+    "already_have_account": "Already have an account?",
+    "or_continue_with": "Or continue with",
+    "login_success": "Login successful",
+    "account_created": "Account created successfully",
+    "reset_password_title": "Reset Password",
+    "reset_password_subtitle": "Enter your email address to receive a password reset link.",
+    "send_link": "Send Link",
+    "reset_link_sent": "Password reset link sent! Check your inbox.",
+    "change_password": "Change Password",
+    "current_password": "Current Password",
+    "new_password": "New Password",
+    "confirm_new_password": "Confirm New Password",
+    "password_changed": "Password updated successfully",
+    "reauth_required": "Please re-authenticate to change your password",
+    "social_canceled": "Sign in was canceled",
+    "logout_title": "Logout?",
+    "logout_message": "Are you sure you want to logout?",
+    "yes_sign_out": "Yes, Sign Out",
+    "no_cancel": "No, Cancel",
+    "errors": {
+      "invalid_credential": "Invalid email or password",
+      "user_not_found": "No account found with this email",
+      "wrong_password": "Incorrect password",
+      "email_already_in_use": "An account already exists with this email",
+      "weak_password": "Password is too weak",
+      "too_many_requests": "Too many attempts. Please try again later.",
+      "user_disabled": "This account has been disabled"
+    }
+  },
+  "nav": {
+    "home": "Home",
+    "search": "Search",
+    "cart": "Cart",
+    "account": "Account"
+  },
+  "home": {
+    "welcome": "Welcome!",
+    "hello": "Hello!",
+    "add_your_name": "Add your name",
+    "your_name": "Your Name",
+    "enter_your_name": "Please enter your name",
+    "search_here": "Search here",
+    "featured": "Featured",
+    "most_popular": "Most Popular",
+    "products": "Products",
+    "no_products": "No products available",
+    "notifications": "Notifications",
+    "no_notifications": "You're all caught up! No new notifications."
+  },
+  "search": {
+    "hint": "Search products...",
+    "search": "Search",
+    "cancel": "Cancel",
+    "prompt": "Type something to search\nor select a category.",
+    "no_results": "No results found",
+    "results_found": "{} Results Found"
+  },
+  "details": {
+    "description": "Description",
+    "size": "Size",
+    "reviews": "Reviews",
+    "no_reviews": "No reviews yet",
+    "buy_now": "Buy Now",
+    "add_to_cart": "Add to Cart",
+    "added_to_cart": "Added to cart!",
+    "in_stock": "In Stock",
+    "out_of_stock": "Out of Stock",
+    "brand": "Brand"
+  },
+  "cart": {
+    "my_cart": "My Cart",
+    "empty_title": "Your cart is empty",
+    "empty_subtitle": "Looks like you haven't added anything yet. Start exploring now!",
+    "continue_shopping": "Continue Shopping",
+    "subtotal": "Subtotal",
+    "shipping_fee": "Shipping Fee",
+    "free": "Free",
+    "estimated_tax": "Estimated Tax",
+    "total": "Total",
+    "proceed_to_checkout": "Proceed to Checkout",
+    "item_removed": "Item removed from cart",
+    "clear_cart": "Clear Cart"
+  },
+  "checkout": {
+    "title": "Checkout",
+    "shipping_address": "Shipping Address",
+    "full_name": "Full Name",
+    "phone": "Phone Number",
+    "city": "City",
+    "street_address": "Street Address",
+    "notes": "Delivery Notes (Optional)",
+    "payment_method": "Payment Method",
+    "cod": "Cash on Delivery (COD)",
+    "cod_subtitle": "Pay with cash when your order is delivered",
+    "order_summary": "Order Summary",
+    "place_order": "Place Order",
+    "order_confirmed_title": "Order Confirmed!",
+    "order_confirmed_subtitle": "Thank you for shopping with Velora. Your order #{} will be delivered soon.",
+    "back_to_home": "Back to Home",
+    "view_orders": "View My Orders"
+  },
+  "wishlist": {
+    "title": "Wishlist",
+    "empty": "Your wishlist is empty",
+    "added": "Added to wishlist",
+    "removed": "Removed from wishlist"
+  },
+  "orders": {
+    "title": "My Orders",
+    "empty": "You haven't placed any orders yet",
+    "order_number": "Order #{}",
+    "status_pending": "Pending (COD)",
+    "items_count": "{} items"
+  },
+  "profile": {
+    "profile": "Profile",
+    "edit_profile": "Edit Profile",
+    "wishlist": "Wishlist",
+    "orders": "My Orders",
+    "settings": "Settings",
+    "contact": "Contact",
+    "share_app": "Share App",
+    "help": "Help & FAQ",
+    "sign_out": "Sign Out",
+    "profile_updated": "Profile updated successfully",
+    "change_photo": "Change Photo",
+    "share_message": "Check out Velora — a modern shopping app!"
+  },
+  "settings": {
+    "title": "Settings",
+    "appearance": "Appearance",
+    "dark_mode": "Dark Mode",
+    "language": "Language",
+    "english": "English",
+    "arabic": "العربية",
+    "security": "Security"
+  },
+  "support": {
+    "contact_help_title": "Help & Contact",
+    "faq_title": "Frequently Asked Questions",
+    "contact_us": "Contact Us",
+    "email_support": "Email Support",
+    "email_subtitle": "ahmedalihassan1195@gmail.com",
+    "email_launch_error": "Could not open email app",
+    "chat_with_ai": "Chat with AI Support",
+    "faq_1_q": "How does Cash on Delivery work?",
+    "faq_1_a": "You can place your order without a credit card and pay in cash when the courier delivers your package.",
+    "faq_2_q": "How long does shipping take?",
+    "faq_2_a": "Standard delivery takes 2–5 business days depending on your city.",
+    "faq_3_q": "Can I change or cancel my order?",
+    "faq_3_a": "Contact us via email or AI Support with your order number as soon as possible."
+  },
+  "ai_chat": {
+    "title": "AI Customer Support",
+    "greeting": "Hello! How can I help you today?",
+    "input_hint": "Type your message...",
+    "missing_api_key": "Gemini API key is not configured.",
+    "system_prompt": "You are Velora's helpful e-commerce customer support assistant. Be concise, friendly, and help users with products, shipping, Cash on Delivery, returns, and app navigation."
+  }
 }
