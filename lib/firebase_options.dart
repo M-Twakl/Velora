@@ -26,10 +26,7 @@ class DefaultFirebaseOptions {
       case TargetPlatform.android:
         return android;
       case TargetPlatform.iOS:
-        throw UnsupportedError(
-          'DefaultFirebaseOptions have not been configured for ios - '
-          'you can reconfigure this by running the FlutterFire CLI again.',
-        );
+        return ios;
       case TargetPlatform.macOS:
         throw UnsupportedError(
           'DefaultFirebaseOptions have not been configured for macos - '
@@ -58,5 +55,16 @@ class DefaultFirebaseOptions {
     messagingSenderId: '668636146265',
     projectId: 'iti-final-project-104e3',
     storageBucket: 'iti-final-project-104e3.firebasestorage.app',
+  );
+
+  // NOTE: Run `flutterfire configure` after registering com.velora.shop on iOS
+  // in Firebase Console to populate the iOS-specific appId and apiKey.
+  static const FirebaseOptions ios = FirebaseOptions(
+    apiKey: 'AIzaSyDq0om2FyjtrmkNAZWaeNEpuHI5M2N-H3w',
+    appId: '1:668636146265:ios:0000000000000000000000',
+    messagingSenderId: '668636146265',
+    projectId: 'iti-final-project-104e3',
+    storageBucket: 'iti-final-project-104e3.firebasestorage.app',
+    iosBundleId: 'com.velora.shop',
   );
 }
