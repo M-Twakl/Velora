@@ -51,20 +51,22 @@ class DefaultFirebaseOptions {
 
   static const FirebaseOptions android = FirebaseOptions(
     apiKey: 'AIzaSyDq0om2FyjtrmkNAZWaeNEpuHI5M2N-H3w',
-    appId: '1:668636146265:android:e0416c1b4cd4cfc9231f48',
+    appId: '1:668636146265:android:2605c74abe392f2d231f48',
     messagingSenderId: '668636146265',
     projectId: 'iti-final-project-104e3',
     storageBucket: 'iti-final-project-104e3.firebasestorage.app',
   );
-
   // NOTE: Run `flutterfire configure` after registering com.velora.shop on iOS
   // in Firebase Console to populate the iOS-specific appId and apiKey.
+
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDq0om2FyjtrmkNAZWaeNEpuHI5M2N-H3w',
-    appId: '1:668636146265:ios:0000000000000000000000',
+    apiKey: 'AIzaSyAQCgQ09TsSbAFfAQtXuF6aPQ4jY7joLOI',
+    appId: '1:668636146265:ios:c0c89bfc795fff8e231f48',
     messagingSenderId: '668636146265',
     projectId: 'iti-final-project-104e3',
     storageBucket: 'iti-final-project-104e3.firebasestorage.app',
+    androidClientId: '668636146265-518ohekhig7od0pbe7h7fgft4rb5lsf5.apps.googleusercontent.com',
+    iosClientId: '668636146265-dkbc8radle24prf1oedfu5d3maqa5occ.apps.googleusercontent.com',
     iosBundleId: 'com.velora.shop',
   );
 }
