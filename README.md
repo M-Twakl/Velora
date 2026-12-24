@@ -49,6 +49,7 @@ The project demonstrates feature-based app architecture, reactive state manageme
   <p align="center">
     <img src="docs/screenshots/search-category.png" alt="Product search and category filter" width="245" />
     <img src="docs/screenshots/wishlist.png" alt="Saved products in the wishlist" width="245" />
+    <img src="docs/screenshots/checkout.png" alt="Checkout form and payment summary" width="245" />
     <img src="docs/screenshots/order-confirmation.png" alt="Order confirmation screen" width="245" />
   </p>
   <p align="center">
