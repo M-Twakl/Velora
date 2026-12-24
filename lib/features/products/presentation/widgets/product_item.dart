@@ -78,8 +78,8 @@ class ProductItem extends StatelessWidget {
                             if (context.mounted) {
                               showSnackBar(
                                 msg: added
-                                    ? 'wishlist.added'.tr()
-                                    : 'wishlist.removed'.tr(),
+                                    ? 'wishlist.added'.tr(context: context)
+                                    : 'wishlist.removed'.tr(context: context),
                                 type: AnimatedSnackBarType.info,
                                 context: context,
                               );
@@ -139,7 +139,7 @@ class ProductItem extends StatelessWidget {
                       );
                       if (ok && context.mounted) {
                         showSnackBar(
-                          msg: 'details.added_to_cart'.tr(),
+                          msg: 'details.added_to_cart'.tr(context: context),
                           type: AnimatedSnackBarType.success,
                           context: context,
                         );

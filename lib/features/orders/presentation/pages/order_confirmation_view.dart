@@ -31,7 +31,7 @@ class OrderConfirmationScreen extends StatelessWidget {
               ),
               const SizedBox(height: 24),
               Text(
-                'checkout.order_confirmed_title'.tr(),
+                'checkout.order_confirmed_title'.tr(context: context),
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.headlineSmall?.copyWith(
                   fontWeight: FontWeight.bold,
@@ -39,7 +39,7 @@ class OrderConfirmationScreen extends StatelessWidget {
               ),
               const SizedBox(height: 12),
               Text(
-                'checkout.order_confirmed_subtitle'.tr(args: [order.id]),
+                'checkout.order_confirmed_subtitle'.tr(context: context, args: [order.id]),
                 textAlign: TextAlign.center,
                 style: Theme.of(
                   context,
@@ -47,7 +47,7 @@ class OrderConfirmationScreen extends StatelessWidget {
               ),
               const SizedBox(height: 32),
               AppButton(
-                text: 'checkout.back_to_home'.tr(),
+                text: 'checkout.back_to_home'.tr(context: context),
                 onPressed: () {
                   Navigator.of(context).popUntil((route) => route.isFirst);
                   onBackToHome?.call();
@@ -60,7 +60,7 @@ class OrderConfirmationScreen extends StatelessWidget {
                     MaterialPageRoute(builder: (_) => const OrdersScreen()),
                   );
                 },
-                child: Text('checkout.view_orders'.tr()),
+                child: Text('checkout.view_orders'.tr(context: context)),
               ),
             ],
           ),

@@ -41,7 +41,7 @@ class _ForgetPasswordDialogState extends State<ForgetPasswordDialog> {
         if (state is AuthPasswordResetSent) {
           Navigator.of(context).pop();
           showSnackBar(
-            msg: 'auth.reset_link_sent'.tr(),
+            msg: 'auth.reset_link_sent'.tr(context: context),
             type: AnimatedSnackBarType.success,
             context: context,
           );
@@ -59,7 +59,7 @@ class _ForgetPasswordDialogState extends State<ForgetPasswordDialog> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: Text('auth.reset_password_title'.tr()),
+          title: Text('auth.reset_password_title'.tr(context: context)),
           content: Form(
             key: _formKey,
             child: Column(
@@ -67,13 +67,13 @@ class _ForgetPasswordDialogState extends State<ForgetPasswordDialog> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  'auth.reset_password_subtitle'.tr(),
+                  'auth.reset_password_subtitle'.tr(context: context),
                   style: Theme.of(context).textTheme.bodyMedium,
                 ),
                 const SizedBox(height: 16),
                 AppFormField(
                   controller: _emailController,
-                  hintText: 'auth.email_hint'.tr(),
+                  hintText: 'auth.email_hint'.tr(context: context),
                   keyboardType: TextInputType.emailAddress,
                   validator: AppValidators.validateEmail,
                 ),
@@ -83,12 +83,12 @@ class _ForgetPasswordDialogState extends State<ForgetPasswordDialog> {
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.of(context).pop(),
-              child: Text('common.cancel'.tr()),
+              child: Text('common.cancel'.tr(context: context)),
             ),
             SizedBox(
               width: 130,
               child: AppButton(
-                text: 'auth.send_link'.tr(),
+                text: 'auth.send_link'.tr(context: context),
                 isLoading: isLoading,
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {

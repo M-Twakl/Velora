@@ -42,7 +42,7 @@ class GeminiChatRemoteDataSourceImpl implements GeminiChatRemoteDataSource {
 
     final response = await _client.post(
       'models/${AppConfig.geminiModel}:generateContent',
-      queryParameters: {'key': apiKey},
+      options: Options(headers: {'x-goog-api-key': apiKey}),
       data: {
         'system_instruction': {
           'parts': [

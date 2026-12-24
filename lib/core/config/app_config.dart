@@ -8,7 +8,7 @@ class AppConfig {
   static const String productsBaseUrl = 'https://dummyjson.com/';
   static const String geminiBaseUrl =
       'https://generativelanguage.googleapis.com/v1beta/';
-  static const String geminiModel = 'gemini-2.5-flash';
+  static const String geminiModel = 'gemini-3.5-flash-lite';
 
   static String get geminiApiKey {
     const fromDefine = String.fromEnvironment('GEMINI_API_KEY');

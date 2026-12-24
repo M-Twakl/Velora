@@ -108,6 +108,7 @@
   },
   "cart": {
     "my_cart": "سلتي",
+    "size_label": "المقاس: {}",
     "empty_title": "سلتك فارغة",
     "empty_subtitle": "يبدو أنك لم تضف أي شيء بعد. ابدأ الاستكشاف الآن!",
     "continue_shopping": "مواصلة التسوق",
@@ -152,6 +153,7 @@
     "items_count": "{} منتجات"
   },
   "profile": {
+    "default_name": "Velora User",
     "profile": "الملف الشخصي",
     "edit_profile": "تعديل الملف الشخصي",
     "wishlist": "المفضلة",

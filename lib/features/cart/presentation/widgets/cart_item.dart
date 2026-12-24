@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
 import '../../../../core/theme/app_colors.dart';
@@ -85,7 +86,7 @@ class CartItem extends StatelessWidget {
                 ),
                 if (item.selectedSize != null) ...[
                   Text(
-                    'Size: ${item.selectedSize}',
+                    'cart.size_label'.tr(context: context, args: [item.selectedSize!]),
                     style: theme.textTheme.bodySmall?.copyWith(
                       color: AppColors.greyColor,
                     ),

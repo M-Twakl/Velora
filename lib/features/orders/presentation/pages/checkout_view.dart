@@ -72,7 +72,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
     return BlocProvider(
       create: (_) => sl<OrdersCubit>(),
       child: Scaffold(
-        appBar: AppBar(title: Text('checkout.title'.tr())),
+        appBar: AppBar(title: Text('checkout.title'.tr(context: context))),
         body: BlocConsumer<OrdersCubit, OrdersState>(
           listener: (context, state) {
             if (state is OrdersError) {
@@ -105,44 +105,44 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      'checkout.shipping_address'.tr(),
+                      'checkout.shipping_address'.tr(context: context),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
                     ),
                     const SizedBox(height: 12),
                     AppFormField(
-                      hintText: 'checkout.full_name'.tr(),
+                      hintText: 'checkout.full_name'.tr(context: context),
                       controller: _nameController,
                       validator: AppValidators.validateRequired,
                     ),
                     const SizedBox(height: 12),
                     AppFormField(
-                      hintText: 'checkout.phone'.tr(),
+                      hintText: 'checkout.phone'.tr(context: context),
                       controller: _phoneController,
                       keyboardType: TextInputType.phone,
                       validator: AppValidators.validatePhone,
                     ),
                     const SizedBox(height: 12),
                     AppFormField(
-                      hintText: 'checkout.city'.tr(),
+                      hintText: 'checkout.city'.tr(context: context),
                       controller: _cityController,
                       validator: AppValidators.validateRequired,
                     ),
                     const SizedBox(height: 12),
                     AppFormField(
-                      hintText: 'checkout.street_address'.tr(),
+                      hintText: 'checkout.street_address'.tr(context: context),
                       controller: _streetController,
                       validator: AppValidators.validateRequired,
                     ),
                     const SizedBox(height: 12),
                     AppFormField(
-                      hintText: 'checkout.notes'.tr(),
+                      hintText: 'checkout.notes'.tr(context: context),
                       controller: _notesController,
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'checkout.payment_method'.tr(),
+                      'checkout.payment_method'.tr(context: context),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -154,8 +154,8 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                           Icons.payments_outlined,
                           color: AppColors.primaryColor,
                         ),
-                        title: Text('checkout.cod'.tr()),
-                        subtitle: Text('checkout.cod_subtitle'.tr()),
+                        title: Text('checkout.cod'.tr(context: context)),
+                        subtitle: Text('checkout.cod_subtitle'.tr(context: context)),
                         trailing: const Icon(
                           Icons.check_circle,
                           color: AppColors.primaryColor,
@@ -164,7 +164,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                     const SizedBox(height: 24),
                     Text(
-                      'checkout.order_summary'.tr(),
+                      'checkout.order_summary'.tr(context: context),
                       style: Theme.of(context).textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -176,22 +176,22 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                         child: Column(
                           children: [
                             PriceRow(
-                              title: 'cart.subtotal'.tr(),
+                              title: 'cart.subtotal'.tr(context: context),
                               amount: '\$${widget.subtotal.toStringAsFixed(2)}',
                             ),
                             PriceRow(
-                              title: 'cart.shipping_fee'.tr(),
+                              title: 'cart.shipping_fee'.tr(context: context),
                               amount: widget.shippingFee == 0
-                                  ? 'cart.free'.tr()
+                                  ? 'cart.free'.tr(context: context)
                                   : '\$${widget.shippingFee.toStringAsFixed(2)}',
                             ),
                             PriceRow(
-                              title: 'cart.estimated_tax'.tr(),
+                              title: 'cart.estimated_tax'.tr(context: context),
                               amount: '\$${widget.tax.toStringAsFixed(2)}',
                             ),
                             const Divider(height: 16),
                             PriceRow(
-                              title: 'cart.total'.tr(),
+                              title: 'cart.total'.tr(context: context),
                               amount: '\$${widget.total.toStringAsFixed(2)}',
                               isBold: true,
                             ),
@@ -201,7 +201,7 @@ class _CheckoutScreenState extends State<CheckoutScreen> {
                     ),
                     const SizedBox(height: 24),
                     AppButton(
-                      text: 'checkout.place_order'.tr(),
+                      text: 'checkout.place_order'.tr(context: context),
                       isLoading: isLoading,
                       onPressed: () {
                         if (_formKey.currentState?.validate() ?? false) {

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -21,7 +22,7 @@ class ProfileScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('nav.account'.tr())),
+      appBar: AppBar(title: Text('nav.account'.tr(context: context))),
       body: SingleChildScrollView(
         padding: const EdgeInsets.symmetric(vertical: 16),
         child: Column(
@@ -29,18 +30,29 @@ class ProfileScreen extends StatelessWidget {
             BlocBuilder<ProfileCubit, ProfileState>(
               builder: (context, profileState) {
                 final authState = context.read<AuthCubit>().state;
-                String name = 'Velora User';
+                String name = 'profile.default_name'.tr(context: context);
                 String email = '';
-                String? photoUrl;
+                ImageProvider? avatarImage;
 
                 if (profileState is ProfileLoaded) {
-                  name = profileState.profile.displayName;
+                  name = profileState.profile.displayName.isNotEmpty
+                      ? profileState.profile.displayName
+                      : 'profile.default_name'.tr(context: context);
                   email = profileState.profile.email;
-                  photoUrl = profileState.profile.photoUrl;
-                } else if (authState is AuthAuthenticated) {
-                  name = authState.user.displayName;
-                  email = authState.user.email;
-                  photoUrl = authState.user.photoUrl;
+                  final photoPath = profileState.profile.photoPath;
+                  if (photoPath != null && photoPath.isNotEmpty) {
+                    avatarImage = FileImage(File(photoPath));
+                  }
+                }
+                if (avatarImage == null && authState is AuthAuthenticated) {
+                  if (profileState is! ProfileLoaded) {
+                    name = authState.user.displayName;
+                    email = authState.user.email;
+                  }
+                  final photoUrl = authState.user.photoUrl;
+                  if (photoUrl != null && photoUrl.isNotEmpty) {
+                    avatarImage = CachedNetworkImageProvider(photoUrl);
+                  }
                 }
 
                 return Column(
@@ -50,10 +62,8 @@ class ProfileScreen extends StatelessWidget {
                       backgroundColor: AppColors.primaryColor.withValues(
                         alpha: 0.15,
                       ),
-                      backgroundImage: photoUrl != null && photoUrl.isNotEmpty
-                          ? CachedNetworkImageProvider(photoUrl)
-                          : null,
-                      child: photoUrl == null || photoUrl.isEmpty
+                      backgroundImage: avatarImage,
+                      child: avatarImage == null
                           ? const Icon(
                               Icons.person,
                               size: 48,
@@ -84,49 +94,49 @@ class ProfileScreen extends StatelessWidget {
             const SizedBox(height: 24),
             ProfileItem(
               icon: Icons.person_outline,
-              title: 'profile.profile'.tr(),
+              title: 'profile.profile'.tr(context: context),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const EditProfileScreen()),
               ),
             ),
             ProfileItem(
               icon: Icons.favorite_border,
-              title: 'profile.wishlist'.tr(),
+              title: 'profile.wishlist'.tr(context: context),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const WishlistScreen()),
               ),
             ),
             ProfileItem(
               icon: Icons.receipt_long_outlined,
-              title: 'profile.orders'.tr(),
+              title: 'profile.orders'.tr(context: context),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const OrdersScreen()),
               ),
             ),
             ProfileItem(
               icon: Icons.settings_outlined,
-              title: 'profile.settings'.tr(),
+              title: 'profile.settings'.tr(context: context),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const SettingsScreen()),
               ),
             ),
             ProfileItem(
               icon: Icons.mail_outline,
-              title: 'profile.contact'.tr(),
+              title: 'profile.contact'.tr(context: context),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const SupportScreen()),
               ),
             ),
             ProfileItem(
               icon: Icons.share_outlined,
-              title: 'profile.share_app'.tr(),
+              title: 'profile.share_app'.tr(context: context),
               onTap: () => SharePlus.instance.share(
-                ShareParams(text: 'profile.share_message'.tr()),
+                ShareParams(text: 'profile.share_message'.tr(context: context)),
               ),
             ),
             ProfileItem(
               icon: Icons.help_outline,
-              title: 'profile.help'.tr(),
+              title: 'profile.help'.tr(context: context),
               onTap: () => Navigator.of(context).push(
                 MaterialPageRoute(builder: (_) => const SupportScreen()),
               ),
@@ -141,7 +151,7 @@ class ProfileScreen extends StatelessWidget {
               },
               icon: const Icon(Icons.logout, color: AppColors.redColor),
               label: Text(
-                'profile.sign_out'.tr(),
+                'profile.sign_out'.tr(context: context),
                 style: const TextStyle(
                   color: AppColors.redColor,
                   fontSize: 16,

@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:flutter/material.dart';
@@ -25,15 +26,21 @@ class HomeHeader extends StatelessWidget {
               BlocBuilder<ProfileCubit, ProfileState>(
                 builder: (context, profileState) {
                   final authState = context.read<AuthCubit>().state;
-                  String displayName = 'home.welcome'.tr();
-                  String? photoUrl;
+                  String displayName = 'home.welcome'.tr(context: context);
+                  ImageProvider? avatarImage;
 
                   if (profileState is ProfileLoaded) {
                     displayName = profileState.profile.displayName;
-                    photoUrl = profileState.profile.photoUrl;
-                  } else if (authState is AuthAuthenticated) {
-                    displayName = authState.user.displayName;
-                    photoUrl = authState.user.photoUrl;
+                    final photoPath = profileState.profile.photoPath;
+                    if (photoPath != null && photoPath.isNotEmpty) {
+                      avatarImage = FileImage(File(photoPath));
+                    }
+                  }
+                  if (avatarImage == null && authState is AuthAuthenticated) {
+                    final photoUrl = authState.user.photoUrl;
+                    if (photoUrl != null && photoUrl.isNotEmpty) {
+                      avatarImage = CachedNetworkImageProvider(photoUrl);
+                    }
                   }
 
                   return Expanded(
@@ -44,11 +51,8 @@ class HomeHeader extends StatelessWidget {
                           backgroundColor: AppColors.primaryColor.withValues(
                             alpha: 0.15,
                           ),
-                          backgroundImage:
-                              photoUrl != null && photoUrl.isNotEmpty
-                              ? CachedNetworkImageProvider(photoUrl)
-                              : null,
-                          child: photoUrl == null || photoUrl.isEmpty
+                          backgroundImage: avatarImage,
+                          child: avatarImage == null
                               ? const Icon(
                                   Icons.person,
                                   color: AppColors.primaryColor,
@@ -61,7 +65,7 @@ class HomeHeader extends StatelessWidget {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Text(
-                                'home.hello'.tr(),
+                                'home.hello'.tr(context: context),
                                 style: Theme.of(context).textTheme.bodySmall
                                     ?.copyWith(color: AppColors.greyColor),
                               ),
@@ -104,13 +108,13 @@ class HomeHeader extends StatelessWidget {
                             ),
                             const SizedBox(height: 12),
                             Text(
-                              'home.notifications'.tr(),
+                              'home.notifications'.tr(context: context),
                               style: Theme.of(context).textTheme.titleMedium
                                   ?.copyWith(fontWeight: FontWeight.bold),
                             ),
                             const SizedBox(height: 8),
                             Text(
-                              'home.no_notifications'.tr(),
+                              'home.no_notifications'.tr(context: context),
                               textAlign: TextAlign.center,
                             ),
                             const SizedBox(height: 16),
@@ -139,7 +143,7 @@ class HomeHeader extends StatelessWidget {
                   const Icon(Icons.search, color: AppColors.greyColor),
                   const SizedBox(width: 10),
                   Text(
-                    'home.search_here'.tr(),
+                    'home.search_here'.tr(context: context),
                     style: const TextStyle(color: AppColors.greyColor),
                   ),
                 ],

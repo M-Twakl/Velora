@@ -10,6 +10,8 @@ import '../../../../core/utils/validators.dart';
 import '../../../../core/widgets/app_button.dart';
 import '../../../../core/widgets/app_form_field.dart';
 import '../../../../core/widgets/app_toast.dart';
+import '../../../auth/presentation/cubit/auth_cubit.dart';
+import '../../../auth/presentation/cubit/auth_state.dart';
 import '../cubit/profile_cubit.dart';
 
 class EditProfileScreen extends StatefulWidget {
@@ -54,12 +56,12 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('profile.edit_profile'.tr())),
+      appBar: AppBar(title: Text('profile.edit_profile'.tr(context: context))),
       body: BlocConsumer<ProfileCubit, ProfileState>(
         listener: (context, state) {
           if (state is ProfileUpdated) {
             showSnackBar(
-              msg: 'profile.profile_updated'.tr(),
+              msg: 'profile.profile_updated'.tr(context: context),
               type: AnimatedSnackBarType.success,
               context: context,
             );
@@ -74,7 +76,19 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
         },
         builder: (context, state) {
           final isLoading = state is ProfileLoading;
-          final photoUrl = state is ProfileLoaded ? state.profile.photoUrl : null;
+          final photoPath = state is ProfileLoaded
+              ? state.profile.photoPath
+              : null;
+          final authState = context.read<AuthCubit>().state;
+          final remotePhotoUrl = authState is AuthAuthenticated
+              ? authState.user.photoUrl
+              : null;
+          final ImageProvider? currentPhoto =
+              photoPath != null && photoPath.isNotEmpty
+              ? FileImage(File(photoPath))
+              : (remotePhotoUrl != null && remotePhotoUrl.isNotEmpty
+                    ? CachedNetworkImageProvider(remotePhotoUrl)
+                    : null);
 
           return SingleChildScrollView(
             padding: const EdgeInsets.all(24),
@@ -93,12 +107,9 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                           ),
                           backgroundImage: _pickedImage != null
                               ? FileImage(_pickedImage!)
-                              : (photoUrl != null && photoUrl.isNotEmpty
-                                    ? CachedNetworkImageProvider(photoUrl)
-                                          as ImageProvider
-                                    : null),
+                              : currentPhoto,
                           child: _pickedImage == null &&
-                                  (photoUrl == null || photoUrl.isEmpty)
+                                  currentPhoto == null
                               ? const Icon(
                                   Icons.person,
                                   size: 56,
@@ -125,17 +136,17 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                   const SizedBox(height: 10),
                   TextButton(
                     onPressed: isLoading ? null : _pickImage,
-                    child: Text('profile.change_photo'.tr()),
+                    child: Text('profile.change_photo'.tr(context: context)),
                   ),
                   const SizedBox(height: 20),
                   AppFormField(
-                    hintText: 'home.your_name'.tr(),
+                    hintText: 'home.your_name'.tr(context: context),
                     controller: _nameController,
                     validator: AppValidators.validateRequired,
                   ),
                   const SizedBox(height: 28),
                   AppButton(
-                    text: 'common.save'.tr(),
+                    text: 'common.save'.tr(context: context),
                     isLoading: isLoading,
                     onPressed: () {
                       if (_formKey.currentState?.validate() ?? false) {

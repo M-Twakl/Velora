@@ -34,18 +34,18 @@ class LogoutWarning extends StatelessWidget {
                 size: 50,
               ),
               const SizedBox(height: 12),
-              Text('auth.logout_title'.tr()),
+              Text('auth.logout_title'.tr(context: context)),
             ],
           ),
           content: Text(
-            'auth.logout_message'.tr(),
+            'auth.logout_message'.tr(context: context),
             textAlign: TextAlign.center,
           ),
           actionsAlignment: MainAxisAlignment.center,
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.of(context).pop(),
-              child: Text('auth.no_cancel'.tr()),
+              child: Text('auth.no_cancel'.tr(context: context)),
             ),
             ElevatedButton(
               style: ElevatedButton.styleFrom(
@@ -67,7 +67,7 @@ class LogoutWarning extends StatelessWidget {
                         color: AppColors.whiteColor,
                       ),
                     )
-                  : Text('auth.yes_sign_out'.tr()),
+                  : Text('auth.yes_sign_out'.tr(context: context)),
             ),
           ],
         );

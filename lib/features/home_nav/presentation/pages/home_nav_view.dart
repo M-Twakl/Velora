@@ -61,11 +61,11 @@ class _HomeNavState extends State<HomeNav> {
             BottomNavigationBarItem(
               icon: const Icon(Icons.home_outlined),
               activeIcon: const Icon(Icons.home),
-              label: 'nav.home'.tr(),
+              label: 'nav.home'.tr(context: context),
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.search),
-              label: 'nav.search'.tr(),
+              label: 'nav.search'.tr(context: context),
             ),
             BottomNavigationBarItem(
               icon: BlocBuilder<CartCubit, CartState>(
@@ -81,12 +81,12 @@ class _HomeNavState extends State<HomeNav> {
                 },
               ),
               activeIcon: const Icon(Icons.shopping_bag),
-              label: 'nav.cart'.tr(),
+              label: 'nav.cart'.tr(context: context),
             ),
             BottomNavigationBarItem(
               icon: const Icon(Icons.person_outline),
               activeIcon: const Icon(Icons.person),
-              label: 'nav.account'.tr(),
+              label: 'nav.account'.tr(context: context),
             ),
           ],
         ),

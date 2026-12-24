@@ -95,7 +95,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                       ),
                     );
                   },
-                  child: Text('details.buy_now'.tr()),
+                  child: Text('details.buy_now'.tr(context: context)),
                 ),
               ),
               const SizedBox(width: 12),
@@ -105,7 +105,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   borderRadius: BorderRadius.circular(14),
                 ),
                 child: IconButton(
-                  tooltip: 'details.add_to_cart'.tr(),
+                  tooltip: 'details.add_to_cart'.tr(context: context),
                   padding: const EdgeInsets.all(14),
                   icon: const Icon(
                     Icons.shopping_bag_outlined,
@@ -118,7 +118,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                     );
                     if (ok && context.mounted) {
                       showSnackBar(
-                        msg: 'details.added_to_cart'.tr(),
+                        msg: 'details.added_to_cart'.tr(context: context),
                         type: AnimatedSnackBarType.success,
                         context: context,
                       );
@@ -192,8 +192,8 @@ class _DetailsScreenState extends State<DetailsScreen> {
                         ),
                         child: Text(
                           product.stock > 0
-                              ? 'details.in_stock'.tr()
-                              : 'details.out_of_stock'.tr(),
+                              ? 'details.in_stock'.tr(context: context)
+                              : 'details.out_of_stock'.tr(context: context),
                           style: TextStyle(
                             fontSize: 12,
                             fontWeight: FontWeight.w600,
@@ -208,7 +208,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   if (product.brand != null && product.brand!.isNotEmpty) ...[
                     const SizedBox(height: 8),
                     Text(
-                      '${'details.brand'.tr()}: ${product.brand}',
+                      '${'details.brand'.tr(context: context)}: ${product.brand}',
                       style: theme.textTheme.bodyMedium?.copyWith(
                         color: AppColors.greyColor,
                       ),
@@ -216,7 +216,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   ],
                   const SizedBox(height: 18),
                   Text(
-                    'details.description'.tr(),
+                    'details.description'.tr(context: context),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -229,7 +229,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   if (sizes.isNotEmpty) ...[
                     const SizedBox(height: 20),
                     Text(
-                      'details.size'.tr(),
+                      'details.size'.tr(context: context),
                       style: theme.textTheme.titleMedium?.copyWith(
                         fontWeight: FontWeight.bold,
                       ),
@@ -249,7 +249,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   ],
                   const SizedBox(height: 24),
                   Text(
-                    'details.reviews'.tr(),
+                    'details.reviews'.tr(context: context),
                     style: theme.textTheme.titleMedium?.copyWith(
                       fontWeight: FontWeight.bold,
                     ),
@@ -257,7 +257,7 @@ class _DetailsScreenState extends State<DetailsScreen> {
                   const SizedBox(height: 8),
                   if (product.reviews.isEmpty)
                     Text(
-                      'details.no_reviews'.tr(),
+                      'details.no_reviews'.tr(context: context),
                       style: const TextStyle(color: AppColors.greyColor),
                     )
                   else

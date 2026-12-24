@@ -17,9 +17,9 @@ class ProductsScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text(title ?? 'home.products'.tr())),
+      appBar: AppBar(title: Text(title ?? 'home.products'.tr(context: context))),
       body: products.isEmpty
-          ? Center(child: Text('home.no_products'.tr()))
+          ? Center(child: Text('home.no_products'.tr(context: context)))
           : GridView.builder(
               padding: const EdgeInsets.all(16),
               itemCount: products.length,

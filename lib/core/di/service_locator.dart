@@ -1,6 +1,5 @@
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:get_it/get_it.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../../features/ai_chat/data/repositories/chat_repository_impl.dart';
@@ -45,7 +44,6 @@ Future<void> initDependencies() async {
   sl.registerLazySingleton(() => prefs);
   sl.registerLazySingleton(() => FirebaseAuth.instance);
   sl.registerLazySingleton(() => FirebaseFirestore.instance);
-  sl.registerLazySingleton(() => FirebaseStorage.instance);
 
   // Core
   sl.registerLazySingleton<SecureStorageService>(
@@ -150,7 +148,11 @@ Future<void> initDependencies() async {
 
   // Profile
   sl.registerLazySingleton<ProfileRepository>(
-    () => ProfileRepositoryImpl(auth: sl(), firestore: sl(), storage: sl()),
+    () => ProfileRepositoryImpl(
+      auth: sl(),
+      firestore: sl(),
+      preferences: sl(),
+    ),
   );
   sl.registerFactory(() => ProfileCubit(sl()));
 

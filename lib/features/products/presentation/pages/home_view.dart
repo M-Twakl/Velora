@@ -21,7 +21,7 @@ class HomeScreen extends StatelessWidget {
       floatingActionButton: FloatingActionButton(
         backgroundColor: AppColors.primaryColor,
         foregroundColor: AppColors.whiteColor,
-        tooltip: 'ai_chat.title'.tr(),
+        tooltip: 'ai_chat.title'.tr(context: context),
         onPressed: () {
           Navigator.of(context).push(
             MaterialPageRoute(builder: (_) => const AiChatScreen()),
@@ -47,7 +47,7 @@ class HomeScreen extends StatelessWidget {
                       ElevatedButton(
                         onPressed: () =>
                             context.read<ProductsCubit>().getAllProducts(),
-                        child: Text('common.retry'.tr()),
+                        child: Text('common.retry'.tr(context: context)),
                       ),
                     ],
                   ),
@@ -57,7 +57,7 @@ class HomeScreen extends StatelessWidget {
             if (state is ProductsSuccess) {
               final allProducts = state.products;
               if (allProducts.isEmpty) {
-                return Center(child: Text('home.no_products'.tr()));
+                return Center(child: Text('home.no_products'.tr(context: context)));
               }
               final half = allProducts.length ~/ 2;
               final featured = allProducts.take(half).toList();
@@ -76,14 +76,14 @@ class HomeScreen extends StatelessWidget {
                       const AppBanner(),
                       const SizedBox(height: 16),
                       CategoryRow(
-                        title: 'home.featured'.tr(),
+                        title: 'home.featured'.tr(context: context),
                         products: featured,
                       ),
                       const SizedBox(height: 8),
                       AllProducts(products: featured),
                       const SizedBox(height: 16),
                       CategoryRow(
-                        title: 'home.most_popular'.tr(),
+                        title: 'home.most_popular'.tr(context: context),
                         products: popular,
                       ),
                       const SizedBox(height: 8),

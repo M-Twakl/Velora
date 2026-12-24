@@ -61,7 +61,7 @@ class _LoginScreenState extends State<LoginScreen> {
             );
           } else if (state is AuthAuthenticated) {
             showSnackBar(
-              msg: 'auth.login_success'.tr(),
+              msg: 'auth.login_success'.tr(context: context),
               type: AnimatedSnackBarType.success,
               context: context,
             );
@@ -85,27 +85,27 @@ class _LoginScreenState extends State<LoginScreen> {
                   children: [
                     const SizedBox(height: 24),
                     Text(
-                      'app_name'.tr(),
+                      'app_name'.tr(context: context),
                       style: Theme.of(context).textTheme.headlineLarge?.copyWith(
                         fontWeight: FontWeight.bold,
                         color: AppColors.primaryColor,
                       ),
                     ),
                     const SizedBox(height: 36),
-                    AuthScreenText(text: 'auth.email'.tr()),
+                    AuthScreenText(text: 'auth.email'.tr(context: context)),
                     const SizedBox(height: 8),
                     AppFormField(
-                      hintText: 'auth.email_hint'.tr(),
+                      hintText: 'auth.email_hint'.tr(context: context),
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       validator: AppValidators.validateEmail,
                     ),
                     const SizedBox(height: 18),
-                    AuthScreenText(text: 'auth.password'.tr()),
+                    AuthScreenText(text: 'auth.password'.tr(context: context)),
                     const SizedBox(height: 8),
                     AppPasswordField(
-                      hintText: 'auth.password_hint'.tr(),
+                      hintText: 'auth.password_hint'.tr(context: context),
                       controller: _passwordController,
                       textInputAction: TextInputAction.done,
                       validator: AppValidators.validatePassword,
@@ -125,7 +125,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                       () => _rememberMe = value ?? false,
                                     ),
                             ),
-                            Text('auth.remember_me'.tr()),
+                            Text('auth.remember_me'.tr(context: context)),
                           ],
                         ),
                         TextButton(
@@ -144,7 +144,7 @@ class _LoginScreenState extends State<LoginScreen> {
                                   );
                                 },
                           child: Text(
-                            'auth.forgot_password'.tr(),
+                            'auth.forgot_password'.tr(context: context),
                             style: AppTextStyles.kText14Primary,
                           ),
                         ),
@@ -152,14 +152,14 @@ class _LoginScreenState extends State<LoginScreen> {
                     ),
                     const SizedBox(height: 24),
                     AppButton(
-                      text: 'auth.sign_in'.tr(),
+                      text: 'auth.sign_in'.tr(context: context),
                       isLoading: isLoading,
                       onPressed: _submit,
                     ),
                     const SizedBox(height: 28),
                     AuthScreenRow(
-                      text1: 'auth.dont_have_account'.tr(),
-                      text2: 'auth.sign_up'.tr(),
+                      text1: 'auth.dont_have_account'.tr(context: context),
+                      text2: 'auth.sign_up'.tr(context: context),
                       onTap: () {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
@@ -175,7 +175,7 @@ class _LoginScreenState extends State<LoginScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
-                            'auth.or_continue_with'.tr(),
+                            'auth.or_continue_with'.tr(context: context),
                             style: AppTextStyles.kText14Grey,
                           ),
                         ),

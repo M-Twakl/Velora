@@ -13,7 +13,7 @@ class OrdersScreen extends StatelessWidget {
     return BlocProvider(
       create: (_) => sl<OrdersCubit>()..getOrders(),
       child: Scaffold(
-        appBar: AppBar(title: Text('orders.title'.tr())),
+        appBar: AppBar(title: Text('orders.title'.tr(context: context))),
         body: BlocBuilder<OrdersCubit, OrdersState>(
           builder: (context, state) {
             if (state is OrdersLoading) {
@@ -24,7 +24,7 @@ class OrdersScreen extends StatelessWidget {
             }
             if (state is OrdersLoaded) {
               if (state.orders.isEmpty) {
-                return Center(child: Text('orders.empty'.tr()));
+                return Center(child: Text('orders.empty'.tr(context: context)));
               }
               return ListView.builder(
                 padding: const EdgeInsets.all(16),
@@ -42,7 +42,7 @@ class OrdersScreen extends StatelessWidget {
                             mainAxisAlignment: MainAxisAlignment.spaceBetween,
                             children: [
                               Text(
-                                'orders.order_number'.tr(args: [order.id]),
+                                'orders.order_number'.tr(context: context, args: [order.id]),
                                 style: Theme.of(context).textTheme.titleMedium
                                     ?.copyWith(fontWeight: FontWeight.bold),
                               ),
@@ -58,12 +58,12 @@ class OrdersScreen extends StatelessWidget {
                           ),
                           const SizedBox(height: 6),
                           Text(
-                            'orders.status_pending'.tr(),
+                            'orders.status_pending'.tr(context: context),
                             style: const TextStyle(color: AppColors.babyBlue),
                           ),
                           const SizedBox(height: 4),
                           Text(
-                            '${'orders.items_count'.tr(args: ['${order.items.length}'])} • ${order.city}',
+                            '${'orders.items_count'.tr(context: context, args: ['${order.items.length}'])} • ${order.city}',
                             style: Theme.of(context).textTheme.bodySmall,
                           ),
                         ],

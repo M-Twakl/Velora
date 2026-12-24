@@ -42,7 +42,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
     return BlocProvider(
       create: (_) => sl<ChatCubit>(),
       child: Scaffold(
-        appBar: AppBar(title: Text('ai_chat.title'.tr())),
+        appBar: AppBar(title: Text('ai_chat.title'.tr(context: context))),
         body: BlocConsumer<ChatCubit, ChatState>(
           listener: (context, state) {
             _scrollToBottom();
@@ -76,7 +76,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                                 ),
                                 const SizedBox(height: 12),
                                 Text(
-                                  'ai_chat.greeting'.tr(),
+                                  'ai_chat.greeting'.tr(context: context),
                                   textAlign: TextAlign.center,
                                   style: Theme.of(context).textTheme.titleMedium
                                       ?.copyWith(color: AppColors.greyColor),
@@ -150,7 +150,7 @@ class _AiChatScreenState extends State<AiChatScreen> {
                               }
                             },
                             decoration: InputDecoration(
-                              hintText: 'ai_chat.input_hint'.tr(),
+                              hintText: 'ai_chat.input_hint'.tr(context: context),
                               contentPadding: const EdgeInsets.symmetric(
                                 horizontal: 16,
                                 vertical: 12,

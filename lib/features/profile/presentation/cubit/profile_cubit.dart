@@ -3,8 +3,9 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:easy_localization/easy_localization.dart';
 import 'package:equatable/equatable.dart';
 import 'package:firebase_auth/firebase_auth.dart';
-import 'package:firebase_storage/firebase_storage.dart';
 import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import '../../../../core/error/failures.dart';
 import '../../../../core/utils/result.dart';
 
@@ -12,26 +13,26 @@ class UserProfileEntity extends Equatable {
   final String uid;
   final String email;
   final String displayName;
-  final String? photoUrl;
+  final String? photoPath;
 
   const UserProfileEntity({
     required this.uid,
     required this.email,
     required this.displayName,
-    this.photoUrl,
+    this.photoPath,
   });
 
-  UserProfileEntity copyWith({String? displayName, String? photoUrl}) {
+  UserProfileEntity copyWith({String? displayName, String? photoPath}) {
     return UserProfileEntity(
       uid: uid,
       email: email,
       displayName: displayName ?? this.displayName,
-      photoUrl: photoUrl ?? this.photoUrl,
+      photoPath: photoPath ?? this.photoPath,
     );
   }
 
   @override
-  List<Object?> get props => [uid, email, displayName, photoUrl];
+  List<Object?> get props => [uid, email, displayName, photoPath];
 }
 
 abstract class ProfileRepository {
@@ -45,15 +46,17 @@ abstract class ProfileRepository {
 class ProfileRepositoryImpl implements ProfileRepository {
   final FirebaseAuth _auth;
   final FirebaseFirestore _firestore;
-  final FirebaseStorage _storage;
+  final SharedPreferences _preferences;
 
   ProfileRepositoryImpl({
     required FirebaseAuth auth,
     required FirebaseFirestore firestore,
-    required FirebaseStorage storage,
+    required SharedPreferences preferences,
   }) : _auth = auth,
        _firestore = firestore,
-       _storage = storage;
+       _preferences = preferences;
+
+  String _photoKey(String uid) => 'profile_photo_path_$uid';
 
   @override
   Future<Result<UserProfileEntity>> getProfile() async {
@@ -68,14 +71,18 @@ class ProfileRepositoryImpl implements ProfileRepository {
           (data?['displayName'] as String?) ??
           user.displayName ??
           user.email?.split('@').first ??
-          'Velora User';
-      final photo = (data?['photoUrl'] as String?) ?? user.photoURL;
+          '';
+      var photoPath = _preferences.getString(_photoKey(user.uid));
+      if (photoPath != null && !await File(photoPath).exists()) {
+        await _preferences.remove(_photoKey(user.uid));
+        photoPath = null;
+      }
       return Success(
         UserProfileEntity(
           uid: user.uid,
           email: user.email ?? '',
           displayName: name,
-          photoUrl: photo,
+          photoPath: photoPath,
         ),
       );
     } catch (_) {
@@ -93,12 +100,21 @@ class ProfileRepositoryImpl implements ProfileRepository {
       if (user == null) {
         return Error(AuthFailure('auth.errors.user_not_found'.tr()));
       }
-      String? photoUrl = user.photoURL;
+      String? photoPath = _preferences.getString(_photoKey(user.uid));
       if (imageFile != null) {
-        final ref = _storage.ref('users/${user.uid}/avatar.jpg');
-        await ref.putFile(imageFile);
-        photoUrl = await ref.getDownloadURL();
-        await user.updatePhotoURL(photoUrl);
+        final directory = await getApplicationSupportDirectory();
+        final photoDirectory = Directory(
+          '${directory.path}/profile_photos/${user.uid}',
+        );
+        await photoDirectory.create(recursive: true);
+        final rawExtension = imageFile.path.split('.').last.toLowerCase();
+        final extension = RegExp(r'^[a-z0-9]{1,8}$').hasMatch(rawExtension)
+            ? rawExtension
+            : 'jpg';
+        final destination = File('${photoDirectory.path}/avatar.$extension');
+        await imageFile.copy(destination.path);
+        photoPath = destination.path;
+        await _preferences.setString(_photoKey(user.uid), photoPath);
       }
       final trimmedName = displayName.trim();
       await user.updateDisplayName(trimmedName);
@@ -107,7 +123,6 @@ class ProfileRepositoryImpl implements ProfileRepository {
         'uid': user.uid,
         'email': user.email ?? '',
         'displayName': trimmedName,
-        'photoUrl': ?photoUrl,
         'updatedAt': DateTime.now().toIso8601String(),
       }, SetOptions(merge: true));
 
@@ -116,7 +131,7 @@ class ProfileRepositoryImpl implements ProfileRepository {
           uid: user.uid,
           email: user.email ?? '',
           displayName: trimmedName,
-          photoUrl: photoUrl,
+          photoPath: photoPath,
         ),
       );
     } catch (_) {

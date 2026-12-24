@@ -17,13 +17,13 @@ class CartScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       appBar: AppBar(
-        title: Text('cart.my_cart'.tr()),
+        title: Text('cart.my_cart'.tr(context: context)),
         actions: [
           BlocBuilder<CartCubit, CartState>(
             builder: (context, state) {
               if (state is CartLoaded && !state.cart.isEmpty) {
                 return IconButton(
-                  tooltip: 'cart.clear_cart'.tr(),
+                  tooltip: 'cart.clear_cart'.tr(context: context),
                   onPressed: () => context.read<CartCubit>().clearCart(),
                   icon: const Icon(Icons.delete_sweep_outlined),
                 );
@@ -49,7 +49,7 @@ class CartScreen extends StatelessWidget {
                     const SizedBox(height: 16),
                     ElevatedButton(
                       onPressed: () => context.read<CartCubit>().getCart(),
-                      child: Text('common.retry'.tr()),
+                      child: Text('common.retry'.tr(context: context)),
                     ),
                   ],
                 ),

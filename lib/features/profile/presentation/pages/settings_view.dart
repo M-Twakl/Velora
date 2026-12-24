@@ -29,12 +29,12 @@ class SettingsScreen extends StatelessWidget {
     final currentLocale = context.locale.languageCode;
 
     return Scaffold(
-      appBar: AppBar(title: Text('settings.title'.tr())),
+      appBar: AppBar(title: Text('settings.title'.tr(context: context))),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
           Text(
-            'settings.appearance'.tr(),
+            'settings.appearance'.tr(context: context),
             style: Theme.of(
               context,
             ).textTheme.titleSmall?.copyWith(color: AppColors.greyColor),
@@ -48,7 +48,7 @@ class SettingsScreen extends StatelessWidget {
                     Icons.dark_mode_outlined,
                     color: AppColors.primaryColor,
                   ),
-                  title: Text('settings.dark_mode'.tr()),
+                  title: Text('settings.dark_mode'.tr(context: context)),
                   value: mode == ThemeMode.dark,
                   activeThumbColor: AppColors.primaryColor,
                   onChanged: (_) => context.read<ThemeCubit>().toggleTheme(),
@@ -58,7 +58,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'settings.language'.tr(),
+            'settings.language'.tr(context: context),
             style: Theme.of(
               context,
             ).textTheme.titleSmall?.copyWith(color: AppColors.greyColor),
@@ -73,13 +73,13 @@ class SettingsScreen extends StatelessWidget {
               child: Column(
                 children: [
                   RadioListTile<String>(
-                    title: Text('settings.english'.tr()),
+                    title: Text('settings.english'.tr(context: context)),
                     value: 'en',
                     activeColor: AppColors.primaryColor,
                   ),
                   const Divider(height: 1),
                   RadioListTile<String>(
-                    title: Text('settings.arabic'.tr()),
+                    title: Text('settings.arabic'.tr(context: context)),
                     value: 'ar',
                     activeColor: AppColors.primaryColor,
                   ),
@@ -89,7 +89,7 @@ class SettingsScreen extends StatelessWidget {
           ),
           const SizedBox(height: 20),
           Text(
-            'settings.security'.tr(),
+            'settings.security'.tr(context: context),
             style: Theme.of(
               context,
             ).textTheme.titleSmall?.copyWith(color: AppColors.greyColor),
@@ -101,7 +101,7 @@ class SettingsScreen extends StatelessWidget {
                 Icons.lock_outline,
                 color: AppColors.primaryColor,
               ),
-              title: Text('auth.change_password'.tr()),
+              title: Text('auth.change_password'.tr(context: context)),
               trailing: const Icon(Icons.arrow_forward_ios, size: 16),
               onTap: () => _showChangePasswordDialog(context),
             ),
@@ -140,7 +140,7 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
         if (state is AuthPasswordChanged) {
           Navigator.of(context).pop();
           showSnackBar(
-            msg: 'auth.password_changed'.tr(),
+            msg: 'auth.password_changed'.tr(context: context),
             type: AnimatedSnackBarType.success,
             context: context,
           );
@@ -158,7 +158,7 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
           shape: RoundedRectangleBorder(
             borderRadius: BorderRadius.circular(16),
           ),
-          title: Text('auth.change_password'.tr()),
+          title: Text('auth.change_password'.tr(context: context)),
           content: Form(
             key: _formKey,
             child: SingleChildScrollView(
@@ -166,19 +166,19 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
                 mainAxisSize: MainAxisSize.min,
                 children: [
                   AppPasswordField(
-                    hintText: 'auth.current_password'.tr(),
+                    hintText: 'auth.current_password'.tr(context: context),
                     controller: _currentCtrl,
                     validator: AppValidators.validatePassword,
                   ),
                   const SizedBox(height: 12),
                   AppPasswordField(
-                    hintText: 'auth.new_password'.tr(),
+                    hintText: 'auth.new_password'.tr(context: context),
                     controller: _newCtrl,
                     validator: AppValidators.validatePassword,
                   ),
                   const SizedBox(height: 12),
                   AppPasswordField(
-                    hintText: 'auth.confirm_new_password'.tr(),
+                    hintText: 'auth.confirm_new_password'.tr(context: context),
                     controller: _confirmCtrl,
                     validator: (v) =>
                         AppValidators.validateConfirmPassword(v, _newCtrl.text),
@@ -190,12 +190,12 @@ class _ChangePasswordDialogState extends State<_ChangePasswordDialog> {
           actions: [
             TextButton(
               onPressed: isLoading ? null : () => Navigator.of(context).pop(),
-              child: Text('common.cancel'.tr()),
+              child: Text('common.cancel'.tr(context: context)),
             ),
             SizedBox(
               width: 120,
               child: AppButton(
-                text: 'common.save'.tr(),
+                text: 'common.save'.tr(context: context),
                 isLoading: isLoading,
                 onPressed: () {
                   if (_formKey.currentState?.validate() ?? false) {

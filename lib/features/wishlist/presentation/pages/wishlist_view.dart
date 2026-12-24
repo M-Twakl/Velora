@@ -11,7 +11,7 @@ class WishlistScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(title: Text('wishlist.title'.tr())),
+      appBar: AppBar(title: Text('wishlist.title'.tr(context: context))),
       body: BlocBuilder<WishlistCubit, WishlistState>(
         builder: (context, state) {
           if (state is WishlistLoading) {
@@ -22,7 +22,7 @@ class WishlistScreen extends StatelessWidget {
           }
           if (state is WishlistLoaded) {
             if (state.items.isEmpty) {
-              return Center(child: Text('wishlist.empty'.tr()));
+              return Center(child: Text('wishlist.empty'.tr(context: context)));
             }
             return GridView.builder(
               padding: const EdgeInsets.all(16),

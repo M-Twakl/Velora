@@ -35,28 +35,28 @@ class CheckoutBar extends StatelessWidget {
         mainAxisSize: MainAxisSize.min,
         children: [
           PriceRow(
-            title: 'cart.subtotal'.tr(),
+            title: 'cart.subtotal'.tr(context: context),
             amount: '\$${cart.subtotal.toStringAsFixed(2)}',
           ),
           PriceRow(
-            title: 'cart.shipping_fee'.tr(),
+            title: 'cart.shipping_fee'.tr(context: context),
             amount: cart.shippingFee == 0
-                ? 'cart.free'.tr()
+                ? 'cart.free'.tr(context: context)
                 : '\$${cart.shippingFee.toStringAsFixed(2)}',
           ),
           PriceRow(
-            title: 'cart.estimated_tax'.tr(),
+            title: 'cart.estimated_tax'.tr(context: context),
             amount: '\$${cart.estimatedTax.toStringAsFixed(2)}',
           ),
           const Divider(height: 16),
           PriceRow(
-            title: 'cart.total'.tr(),
+            title: 'cart.total'.tr(context: context),
             amount: '\$${cart.total.toStringAsFixed(2)}',
             isBold: true,
           ),
           const SizedBox(height: 14),
           AppButton(
-            text: 'cart.proceed_to_checkout'.tr(),
+            text: 'cart.proceed_to_checkout'.tr(context: context),
             onPressed: onCheckout,
           ),
         ],

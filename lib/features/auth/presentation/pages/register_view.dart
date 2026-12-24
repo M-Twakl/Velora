@@ -60,7 +60,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
             );
           } else if (state is AuthAuthenticated) {
             showSnackBar(
-              msg: 'auth.account_created'.tr(),
+              msg: 'auth.account_created'.tr(context: context),
               type: AnimatedSnackBarType.success,
               context: context,
             );
@@ -84,7 +84,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                   children: [
                     const SizedBox(height: 16),
                     Text(
-                      'auth.create_account'.tr(),
+                      'auth.create_account'.tr(context: context),
                       style: Theme.of(context).textTheme.headlineMedium
                           ?.copyWith(
                             fontWeight: FontWeight.bold,
@@ -92,29 +92,29 @@ class _RegisterScreenState extends State<RegisterScreen> {
                           ),
                     ),
                     const SizedBox(height: 28),
-                    AuthScreenText(text: 'auth.email'.tr()),
+                    AuthScreenText(text: 'auth.email'.tr(context: context)),
                     const SizedBox(height: 8),
                     AppFormField(
-                      hintText: 'auth.email_hint'.tr(),
+                      hintText: 'auth.email_hint'.tr(context: context),
                       controller: _emailController,
                       keyboardType: TextInputType.emailAddress,
                       textInputAction: TextInputAction.next,
                       validator: AppValidators.validateEmail,
                     ),
                     const SizedBox(height: 16),
-                    AuthScreenText(text: 'auth.password'.tr()),
+                    AuthScreenText(text: 'auth.password'.tr(context: context)),
                     const SizedBox(height: 8),
                     AppPasswordField(
-                      hintText: 'auth.password_hint'.tr(),
+                      hintText: 'auth.password_hint'.tr(context: context),
                       controller: _passwordController,
                       textInputAction: TextInputAction.next,
                       validator: AppValidators.validatePassword,
                     ),
                     const SizedBox(height: 16),
-                    AuthScreenText(text: 'auth.confirm_password'.tr()),
+                    AuthScreenText(text: 'auth.confirm_password'.tr(context: context)),
                     const SizedBox(height: 8),
                     AppPasswordField(
-                      hintText: 'auth.password_hint'.tr(),
+                      hintText: 'auth.password_hint'.tr(context: context),
                       controller: _confirmPasswordController,
                       textInputAction: TextInputAction.done,
                       validator: (v) => AppValidators.validateConfirmPassword(
@@ -124,14 +124,14 @@ class _RegisterScreenState extends State<RegisterScreen> {
                     ),
                     const SizedBox(height: 28),
                     AppButton(
-                      text: 'auth.create_account'.tr(),
+                      text: 'auth.create_account'.tr(context: context),
                       isLoading: isLoading,
                       onPressed: _submit,
                     ),
                     const SizedBox(height: 24),
                     AuthScreenRow(
-                      text1: 'auth.already_have_account'.tr(),
-                      text2: 'auth.login'.tr(),
+                      text1: 'auth.already_have_account'.tr(context: context),
+                      text2: 'auth.login'.tr(context: context),
                       onTap: () {
                         Navigator.of(context).pushReplacement(
                           MaterialPageRoute(
@@ -147,7 +147,7 @@ class _RegisterScreenState extends State<RegisterScreen> {
                         Padding(
                           padding: const EdgeInsets.symmetric(horizontal: 12),
                           child: Text(
-                            'auth.or_continue_with'.tr(),
+                            'auth.or_continue_with'.tr(context: context),
                             style: AppTextStyles.kText14Grey,
                           ),
                         ),

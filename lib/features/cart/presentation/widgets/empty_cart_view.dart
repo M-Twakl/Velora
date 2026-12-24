@@ -23,14 +23,14 @@ class EmptyCart extends StatelessWidget {
             ),
             const SizedBox(height: 24),
             Text(
-              'cart.empty_title'.tr(),
+              'cart.empty_title'.tr(context: context),
               style: Theme.of(
                 context,
               ).textTheme.headlineSmall?.copyWith(fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 12),
             Text(
-              'cart.empty_subtitle'.tr(),
+              'cart.empty_subtitle'.tr(context: context),
               textAlign: TextAlign.center,
               style: Theme.of(
                 context,
@@ -38,7 +38,7 @@ class EmptyCart extends StatelessWidget {
             ),
             const SizedBox(height: 32),
             AppButton(
-              text: 'cart.continue_shopping'.tr(),
+              text: 'cart.continue_shopping'.tr(context: context),
               onPressed: onContinueShopping,
             ),
           ],

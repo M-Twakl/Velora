@@ -108,6 +108,7 @@
   },
   "cart": {
     "my_cart": "My Cart",
+    "size_label": "Size: {}",
     "empty_title": "Your cart is empty",
     "empty_subtitle": "Looks like you haven't added anything yet. Start exploring now!",
     "continue_shopping": "Continue Shopping",
@@ -152,6 +153,7 @@
     "items_count": "{} items"
   },
   "profile": {
+    "default_name": "Velora User",
     "profile": "Profile",
     "edit_profile": "Edit Profile",
     "wishlist": "Wishlist",

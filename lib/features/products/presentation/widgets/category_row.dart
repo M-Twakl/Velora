@@ -39,7 +39,7 @@ class CategoryRow extends StatelessWidget {
               );
             },
             child: Text(
-              'common.see_all'.tr(),
+              'common.see_all'.tr(context: context),
               style: AppTextStyles.kText14Primary,
             ),
           ),

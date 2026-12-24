@@ -35,7 +35,7 @@ class _SearchScreenState extends State<SearchScreen> {
     final cubit = context.read<SearchCubit>();
 
     return Scaffold(
-      appBar: AppBar(title: Text('nav.search'.tr())),
+      appBar: AppBar(title: Text('nav.search'.tr(context: context))),
       body: Column(
         children: [
           Padding(
@@ -45,7 +45,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 Expanded(
                   child: AppFormField(
                     controller: _searchController,
-                    hintText: 'search.hint'.tr(),
+                    hintText: 'search.hint'.tr(context: context),
                     showSearchIcon: true,
                     textInputAction: TextInputAction.search,
                     onChanged: (value) {
@@ -83,7 +83,7 @@ class _SearchScreenState extends State<SearchScreen> {
                     FocusScope.of(context).unfocus();
                     cubit.searchProducts(_searchController.text);
                   },
-                  child: Text('search.search'.tr()),
+                  child: Text('search.search'.tr(context: context)),
                 ),
               ],
             ),
@@ -128,7 +128,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 if (state is SearchInitial) {
                   return Center(
                     child: Text(
-                      'search.prompt'.tr(),
+                      'search.prompt'.tr(context: context),
                       textAlign: TextAlign.center,
                       style: Theme.of(context).textTheme.bodyLarge?.copyWith(
                         color: AppColors.greyColor,
@@ -156,7 +156,7 @@ class _SearchScreenState extends State<SearchScreen> {
                               cubit.searchProducts(_searchController.text);
                             }
                           },
-                          child: Text('common.retry'.tr()),
+                          child: Text('common.retry'.tr(context: context)),
                         ),
                       ],
                     ),
@@ -164,7 +164,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 }
                 if (state is SearchSuccess) {
                   if (state.products.isEmpty) {
-                    return Center(child: Text('search.no_results'.tr()));
+                    return Center(child: Text('search.no_results'.tr(context: context)));
                   }
                   return Column(
                     crossAxisAlignment: CrossAxisAlignment.start,

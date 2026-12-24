@@ -81,8 +81,8 @@ class _DetailsImageState extends State<DetailsImage> {
                       if (context.mounted) {
                         showSnackBar(
                           msg: added
-                              ? 'wishlist.added'.tr()
-                              : 'wishlist.removed'.tr(),
+                              ? 'wishlist.added'.tr(context: context)
+                              : 'wishlist.removed'.tr(context: context),
                           type: AnimatedSnackBarType.info,
                           context: context,
                         );
