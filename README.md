@@ -35,7 +35,7 @@ The project demonstrates feature-based app architecture, reactive state manageme
 
 ### App Demo
 
-
+https://github.com/user-attachments/assets/14926b10-093a-49cc-af35-d3236b8051af
 
 <p align="center">
   <img src="docs/screenshots/home.png" alt="Velora home screen with featured products" width="245" />
